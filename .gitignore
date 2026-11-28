@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Documentos
+docs/
+
+# Claves
+sandbox/master.key
+*.key
+
+# Temporales
+*.tmp
+
+# Entornos / editores
+.DS_Store
+.idea/
+.vscode/
