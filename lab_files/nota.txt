@@ -1,0 +1,1 @@
+La criptografía protege la confidencialidad, la integridad y la autenticación.
