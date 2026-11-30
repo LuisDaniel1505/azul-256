@@ -1,0 +1,12 @@
+"""Punto de entrada de la CLI de AZUL-256."""
+
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent / "src"))
+
+from azul.cli import main  # noqa: E402
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
