@@ -1,0 +1,23 @@
+====================================================================
+ AZUL-256 — Bitácora de ejecución
+ Fecha: 2026-11-29
+====================================================================
+
+$ python main.py init --passphrase ***
+clave maestra: C:\Users\danid\Desktop\Proyecto final criptografia\sandbox\master.key
+escrow: C:\Users\danid\Desktop\Proyecto final criptografia\escrow\recovery.enc
+
+$ python main.py encrypt mensaje.txt
+cifrado: mensaje.txt -> mensaje.txt.enc
+
+$ python main.py decrypt mensaje.txt.enc -o mensaje.dec.txt
+descifrado: mensaje.txt.enc -> mensaje.dec.txt
+
+Verificación: el texto descifrado coincide con el original (OK).
+
+$ python -m unittest discover -s tests
+....................
+----------------------------------------------------------------------
+Ran 20 tests in 3.498s
+
+OK
