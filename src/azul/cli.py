@@ -1,6 +1,6 @@
 """Interfaz de línea de comandos de AZUL-256.
 
-Comandos: init, encrypt, decrypt, test.
+Comandos: init, encrypt, decrypt, recover, test.
 Todas las operaciones con archivos están restringidas al directorio sandbox/.
 """
 
@@ -10,7 +10,7 @@ import subprocess
 import sys
 
 from . import sandbox
-from .escrow import create_escrow
+from .escrow import create_escrow, recover_key
 from .format import decrypt, encrypt
 from .keys import generate_key
 
@@ -77,6 +77,30 @@ def _cmd_decrypt(args):
     return 0
 
 
+def _cmd_recover(args):
+    escrow_path = sandbox.project_root() / "escrow" / RECOVERY_FILENAME
+    if not escrow_path.is_file():
+        raise ValueError("no existe el escrow; ejecuta primero 'init'")
+
+    key_path = sandbox.sandbox_dir() / KEY_FILENAME
+    if key_path.exists() and not args.force:
+        raise ValueError("ya existe una clave maestra; usa --force para sobrescribir")
+
+    passphrase = args.passphrase
+    if passphrase is None:
+        passphrase = getpass.getpass("Passphrase de recuperación: ")
+
+    try:
+        key = recover_key(escrow_path.read_bytes(), passphrase)
+    except ValueError:
+        raise ValueError("no se pudo recuperar la clave (passphrase incorrecta o escrow inválido)")
+
+    sandbox.sandbox_dir().mkdir(parents=True, exist_ok=True)
+    key_path.write_bytes(key)
+    print(f"clave maestra recuperada en {key_path}")
+    return 0
+
+
 def _cmd_test(args):
     return subprocess.run(
         [sys.executable, "-m", "unittest", "discover", "-s", "tests"],
@@ -104,6 +128,11 @@ def _build_parser():
     p_dec.add_argument("input", help="archivo dentro de sandbox/")
     p_dec.add_argument("-o", "--output", help="archivo de salida dentro de sandbox/")
     p_dec.set_defaults(func=_cmd_decrypt)
+
+    p_rec = sub.add_parser("recover", help="recupera la clave maestra desde el escrow")
+    p_rec.add_argument("--force", action="store_true", help="sobrescribe la clave existente")
+    p_rec.add_argument("--passphrase", help="passphrase de recuperación (uso no interactivo)")
+    p_rec.set_defaults(func=_cmd_recover)
 
     p_test = sub.add_parser("test", help="ejecuta la suite de pruebas")
     p_test.set_defaults(func=_cmd_test)

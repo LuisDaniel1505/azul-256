@@ -6,8 +6,10 @@ __pycache__/
 venv/
 env/
 
-# Documentos
-docs/
+# Documentos académicos (se entregan por separado)
+docs/*
+!docs/README.md
+!docs/instrucciones.md
 
 # Claves
 sandbox/master.key

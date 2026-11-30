@@ -43,6 +43,10 @@ Descifrar:
 
     python main.py decrypt mensaje.txt.enc -o mensaje.dec.txt
 
+Recuperar la clave maestra desde el escrow:
+
+    python main.py recover
+
 Ejecutar las pruebas:
 
     python main.py test
@@ -55,7 +59,7 @@ o directamente:
 
 La passphrase de recuperación se deriva con PBKDF2-HMAC-SHA256 (200 000 iteraciones). Con la clave derivada se cifra la clave maestra usando el propio AZUL-256 en CBC + HMAC, y el resultado se guarda en `escrow/recovery.enc`.
 
-La recuperación está implementada en `azul.escrow.recover_key` y cubierta por la prueba `tests/test_escrow.py`.
+La recuperación se hace con `python main.py recover`, que pide la passphrase y escribe la clave en `sandbox/master.key`. Está cubierta por la prueba `tests/test_escrow.py`.
 
 Passphrase usada en la demo: `El mejor equipo de mexico es cruz azul`
 
